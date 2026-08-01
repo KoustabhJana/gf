@@ -1,248 +1,92 @@
-/**
- * ====================================================================
- *  OUR STORY — EDITABLE CONTENT
- * ====================================================================
- *  This is the single source of truth for the entire website.
- *  Change only the values below and the whole site updates.
- *  No other file needs to be touched to personalize the story.
- * ====================================================================
- */
-
-export interface TimelineEvent {
-  date: string;
-  title: string;
-  description: string;
-  icon: 'sparkles' | 'heart' | 'mapPin' | 'music' | 'cake' | 'gift' | 'star' | 'moon';
-}
-
-export interface GalleryImage {
-  src: string;
-  caption: string;
-  span?: 'tall' | 'wide' | 'square';
-}
-
-export interface Memory {
-  caption: string;
-  photo: string;
-}
-
-export interface Reason {
-  title: string;
-  detail: string;
-}
-
-export const couple = {
-  /** Full names shown on the lock screen and hero */
-  nameOne: 'Adrian',
-  nameTwo: 'Lila',
-  /** Pet names used as quieter accents */
-  nicknameOne: 'my love',
-  nicknameTwo: 'darling',
-  /** Four-digit passcode to unlock the experience */
-  passcode: '0418',
-  /** The day it all began — YYYY-MM-DD */
-  startDate: '2021-04-18',
-};
-
-export const song = {
-  title: 'La Vie en Rose',
-  artist: 'Louis Armstrong',
-  /** Path or URL to an .mp3 / .ogg file. Leave empty to disable audio. */
-  file: '',
-};
-
-export const hero = {
-  eyebrow: 'A love letter written in light',
-  title: 'Of Light & Love',
-  subtitle: 'The story of {one} & {two}, told the way it deserves to be.',
-  /** Background image — a real, license-free Pexels URL */
-  background:
-    'https://images.pexels.com/photos/1024963/pexels-photo-1024963.jpeg?auto=compress&cs=tinysrgb&w=1920',
-};
-
-export const loveLetter = {
-  greeting: 'My dearest {two},',
-  body: [
-    'There are stories the world tells in words, and then there are the ones the heart tells in light. Ours is the second kind.',
-    'From the first breath of that April evening — your laugh spilling into the dusk, the sky learning the colour of your eyes — I knew I had begun keeping time differently. Not in hours, but in the moments you were near.',
-    'You are the quiet in my mornings and the music in my nights. The reason the ordinary began to glow.',
-    'If these pages are anything, let them be a small mirror for the enormous thing I feel — and a promise that I am only getting started loving you.',
+export const heroData = {
+  title: "Happy Girlfriend's Day, my love",
+  stickers: [
+    { id: 1, type: 'note', text: 'my favorite person', rotation: -10, top: '20%', left: '15%' },
+    { id: 2, type: 'note', text: 'I love u', rotation: 15, top: '70%', right: '15%' },
+    { id: 3, type: 'star', rotation: 5, top: '15%', right: '25%' },
+    { id: 4, type: 'star', rotation: -15, top: '80%', left: '20%' },
   ],
-  signature: 'Always yours,\n{one}',
+  leftStrip: [
+    '/hero_left_1.jpg',
+    '/hero_left_2.jpg',
+    '/hero_left_3.jpg',
+    'https://images.pexels.com/photos/27167667/pexels-photo-27167667.jpeg?auto=compress&cs=tinysrgb&w=600',
+  ],
+  rightStrip: [
+    '/hero_right_1.jpg',
+    '/hero_right_2.jpg',
+    '/hero_right_3.jpg',
+    'https://images.pexels.com/photos/16251532/pexels-photo-16251532.jpeg?auto=compress&cs=tinysrgb&w=600',
+  ],
 };
 
-export const timeline: TimelineEvent[] = [
-  {
-    date: 'April 18, 2021',
-    title: 'The Evening We Began',
-    description:
-      'A rooftop, a borrowed guitar, and your laugh at a joke I no longer remember. I remember everything else.',
-    icon: 'sparkles',
-  },
-  {
-    date: 'June 02, 2021',
-    title: 'The First Long Drive',
-    description:
-      'Nowhere to go and all night to get there. You fell asleep against the window and I drove an extra hour just to keep it that way.',
-    icon: 'mapPin',
-  },
-  {
-    date: 'September 14, 2021',
-    title: 'The Song That Became Ours',
-    description:
-      'You hummed it under market lights and it never left. Now it plays in every room we share.',
-    icon: 'music',
-  },
-  {
-    date: 'December 24, 2021',
-    title: 'A Winter Under One Coat',
-    description:
-      'Snow on the bridge, your cold hands in mine, and a kiss that tasted like cinnamon and forever.',
-    icon: 'moon',
-  },
-  {
-    date: 'March 08, 2022',
-    title: 'The Little Place With the Yellow Door',
-    description:
-      'Our first home. Boxes everywhere, no furniture, and a picnic on the living-room floor. The happiest we had ever been.',
-    icon: 'gift',
-  },
-  {
-    date: 'April 18, 2023',
-    title: 'Two Years of Us',
-    description:
-      'A table by the sea, the same song, and a promise made twice — because once was not enough for a thing this good.',
-    icon: 'heart',
-  },
-  {
-    date: 'Today',
-    title: 'Still Writing',
-    description:
-      'Every day a new page. Every page a reason. The book is far from finished, and I hope it never is.',
-    icon: 'star',
-  },
-];
-
-export const gallery: GalleryImage[] = [
-  {
-    src: 'https://images.pexels.com/photos/1024963/pexels-photo-1024963.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    caption: 'The evening we began — April, by the sea.',
-    span: 'wide',
-  },
-  {
-    src: 'https://images.pexels.com/photos/4627327/pexels-photo-4627327.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'Golden hour, your hand in mine.',
-    span: 'tall',
-  },
-  {
-    src: 'https://images.pexels.com/photos/16235185/pexels-photo-16235185.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'A kiss against the setting sun.',
-    span: 'square',
-  },
-  {
-    src: 'https://images.pexels.com/photos/18821024/pexels-photo-18821024.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'The long walk home, neither of us in a hurry.',
-    span: 'tall',
-  },
-  {
-    src: 'https://images.pexels.com/photos/29564805/pexels-photo-29564805.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    caption: 'Low tide, our shadows, and the whole sky.',
-    span: 'wide',
-  },
-  {
-    src: 'https://images.pexels.com/photos/5193629/pexels-photo-5193629.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'The afternoon we did nothing at all — perfectly.',
-    span: 'square',
-  },
-  {
-    src: 'https://images.pexels.com/photos/27167667/pexels-photo-27167667.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'Your hand, reaching back for mine.',
-    span: 'tall',
-  },
-  {
-    src: 'https://images.pexels.com/photos/16251532/pexels-photo-16251532.jpeg?auto=compress&cs=tinysrgb&w=900',
-    caption: 'City lights, and you — my favourite glow.',
-    span: 'square',
-  },
-];
-
-export const memories: Memory[] = [
-  {
-    caption: 'The rooftop where it started.',
-    photo:
-      'https://images.pexels.com/photos/1024973/pexels-photo-1024973.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-  {
-    caption: 'Dancing where no one could see us.',
-    photo:
-      'https://images.pexels.com/photos/7532175/pexels-photo-7532175.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-  {
-    caption: 'The night we lost track of the hours.',
-    photo:
-      'https://images.pexels.com/photos/9149406/pexels-photo-9149406.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-  {
-    caption: 'Morning light, and you, still asleep.',
-    photo:
-      'https://images.pexels.com/photos/16235187/pexels-photo-16235187.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-  {
-    caption: 'The field where we said the brave thing.',
-    photo:
-      'https://images.pexels.com/photos/38348191/pexels-photo-38348191.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-  {
-    caption: 'Every road leads back to you.',
-    photo:
-      'https://images.pexels.com/photos/22707222/pexels-photo-22707222.jpeg?auto=compress&cs=tinysrgb&w=900',
-  },
-];
-
-export const reasons: Reason[] = [
-  {
-    title: 'Your laugh',
-    detail: 'It changes rooms. It changes me. I would chase it across cities.',
-  },
-  {
-    title: 'Your patience',
-    detail: 'With the world, with me, with the slow shape of becoming. You wait beautifully.',
-  },
-  {
-    title: 'Your hands',
-    detail: 'Small, certain, and always reaching back for mine without looking.',
-  },
-  {
-    title: 'The way you listen',
-    detail: 'Like my words are worth keeping. Nobody has ever made me feel so heard.',
-  },
-  {
-    title: 'Your quiet courage',
-    detail: 'The kind that does not announce itself. It simply moves mountains before breakfast.',
-  },
-  {
-    title: 'Your ordinary days',
-    detail: 'Tea, a book, the window light. You make the plain hours feel like a privilege.',
-  },
-  {
-    title: 'The way you love',
-    detail: 'Wholly, and without keeping score. It is the freest thing I have ever been given.',
-  },
-  {
-    title: 'All of it',
-    detail: 'The edges and the centre. The easy and the hard. I would not trade a single page.',
-  },
-];
-
-export const ending = {
-  preface: 'And so, darling —',
-  title: 'This is only the beginning.',
-  body: 'The book of us is open. The next page is ours to write. Whatever it holds, I want to write it with you, in light, for as long as the story will run.',
-  signature: 'Yours, in every chapter —\n{one}',
+export const favoritePersonData = {
+  title: "Favorite person",
+  photo: "/favorite_person.jpg",
+  hashtag: "#you'remine",
 };
 
-/** Shared, swap-in placeholder name when personal data is not yet set. */
-export const meta = {
-  siteTitle: 'Of Light & Love',
-  tagline: 'An interactive love story',
+export const bouquetsData = {
+  title: "Pick your little surprise",
+  bouquetImage: "https://cdn-icons-png.flaticon.com/512/2913/2913520.png",
+};
+
+export const loveLetterData = {
+  text: `Happy girlfriends day babu i love you so soo much 😘😘🫂🫂🫂. Tujhe abhi kya hi bolu tu bohot mast hai . Mere ko tu phele nazar mein se pasand aati thi jab tuhje pheli baar dekha tha navratri mein white frog mein mere ko tu tab se bohot pasand hai. Tere ko mein ussi din se pyaar karne lagata tha . Aur aaj hame 2 saal hone ko aarha hai mene kabhi socha nhi tha ki tu meri gf banegi but hamare nashib mein likha tha isaliye hum aaj sath mein hai. Tu bohot aachi hai aur bohot harami bhi 😡😡😡😡.  Meri  pyaari babu love you 😘😘😘😘😘🫂🫂🫂💋🤤🤤🤤🤤. Hum jese ek dusre ko samajh samjh ke aage jaa rahe hai wese hi hum ye 3 saal nikaal lenge long distance relationship hi hai pata hai muskil hai kar lenge hum dono tu tension maat le mein kuch nhi karunga yesa aur mujhe bhi pata hai tu kuch karegi babu💋💋💋. Bass mere sath re tu aur tu muhje kabhi chod ke maat jaa bass , mein tere ko chodh ke re nhi sakta mere ko tu chaiye samjha na gyi toh maar dunga. 😡😡😡😡😡😡 Pata hai na gyi toh kya karunga. Aur guusa hojayegi toh babu ka ek photo bhej dunga 🤭🤭🤭🤭🤭. LOVE YOU SOOO MUCH BABU😘😘😘😘😘😘.
+
+HAPPY GIRLFRIENDS DAY 🫂.
+Love you ♾️`,
+  photos: [
+    '/love_letter_1.jpg',
+    '/love_letter_2.jpg',
+  ],
+  vinylImage: 'https://cdn-icons-png.flaticon.com/512/3753/3753114.png'
+};
+
+export const polaroidCollageData = {
+  photos: [
+    '/collage_1.jpg',
+    '/collage_2.jpg',
+    '/collage_3.jpg',
+    '/collage_4.jpg',
+  ],
+  speechBubble: "Enna sona kyun rab ne banaya",
+  songTitle: "Enna Sona",
+  songArtist: "A.R. Rahman, Arijit Singh",
+  audioUrl: "/enna_sona.m4a",
+  lyrics: [
+    { time: 0, text: "♫" },
+    { time: 7.92, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 13.69, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 18.47, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 23.20, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 27.70, text: "Aavan javan te main yaara nu manavan" },
+    { time: 32.92, text: "Aavan javan te main yaara nu manavan" },
+    { time: 37.43, text: "Enna sona, enna sona" },
+    { time: 42.95, text: "Enna sona o…" },
+    { time: 47.20, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 52.72, text: "Enna sona o…" },
+    { time: 54.71, text: "Enna sona o…" },
+    { time: 56.95, text: "Enna sona, enna sona…" },
+    { time: 65.18, text: "Kol hove te sekh lagda ae" },
+    { time: 91.94, text: "Door jaave te dil jalda ae" },
+    { time: 96.73, text: "Kehdi agg naal Rabb ne banaya" },
+    { time: 101.15, text: "Rabb ne banaya, Rabb ne banaya" },
+    { time: 107.21, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 111.44, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 116.69, text: "Aavan javan te main yaara nu manavan" },
+    { time: 121.43, text: "Aavan javan te main yaara nu manavan" },
+    { time: 126.45, text: "Enna sona, enna sona…" },
+  ]
+};
+
+export const certificateData = {
+  title: "BEST GIRLFRIEND Award",
+  ribbonText: "You're simply the best",
+  description: "This certificate is proudly presented to the most amazing, beautiful, and loving girlfriend in the world. Thank you for making every day a dream come true.",
+};
+
+export const finaleData = {
+  text: "you are my lucky card ♥",
+  cardImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Playing_card_heart_A.svg/800px-Playing_card_heart_A.svg.png",
 };

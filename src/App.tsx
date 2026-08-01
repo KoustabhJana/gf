@@ -1,68 +1,60 @@
-import { useState, useCallback } from 'react';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { LoadingScreen } from '@/components/LoadingScreen';
-import { LockScreen } from '@/components/LockScreen';
-import { Hero } from '@/components/Hero';
-import { Counter } from '@/components/Counter';
-import { Timeline } from '@/components/Timeline';
-import { Gallery } from '@/components/Gallery';
-import { LoveLetter } from '@/components/LoveLetter';
-import { MemoryWall } from '@/components/MemoryWall';
-import { Reasons } from '@/components/Reasons';
-import { Surprise } from '@/components/Surprise';
-import { Footer } from '@/components/Footer';
-import { MusicPlayer } from '@/components/MusicPlayer';
-import { ParticleField } from '@/components/ambient/ParticleField';
-import { FloatingPetals } from '@/components/ambient/FloatingPetals';
-import { CursorGlow } from '@/components/ambient/CursorGlow';
-import { ScrollProgress } from '@/components/ambient/ScrollProgress';
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-type Phase = 'loading' | 'locked' | 'unlocked';
+import { NavBar } from './components/NavBar';
+import { HeroSection } from './components/scrapbook/HeroSection';
+import { FavoritePerson } from './components/scrapbook/FavoritePerson';
+import { InteractiveBouquets } from './components/scrapbook/InteractiveBouquets';
+import { LoveLetter } from './components/scrapbook/subcomponents/LoveLetter';
+import { PolaroidCollage } from './components/scrapbook/subcomponents/PolaroidCollage';
+import { Certificate } from './components/scrapbook/subcomponents/Certificate';
+import { FinaleSection } from './components/scrapbook/FinaleSection';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [phase, setPhase] = useState<Phase>('loading');
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+    });
 
-  const finishLoading = useCallback(() => setPhase('locked'), []);
-  const unlock = useCallback(() => setPhase('unlocked'), []);
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    const st = ScrollTrigger.create({
+      trigger: "#finale-section",
+      start: "top center",
+      onEnter: () => gsap.to("#global-navbar", { autoAlpha: 0, duration: 0.3 }),
+      onLeaveBack: () => gsap.to("#global-navbar", { autoAlpha: 1, duration: 0.3 })
+    });
+
+    return () => {
+      lenis.destroy();
+      st.kill();
+    };
+  }, []);
 
   return (
-    <ErrorBoundary>
-      <div className="relative min-h-screen bg-ink-950 text-cream-100 antialiased">
-        {/* ambient layers — present throughout */}
-        <div className="ambient-grain pointer-events-none fixed inset-0 z-0" />
-        <ParticleField />
-        <FloatingPetals count={12} />
-        <CursorGlow />
-        <ScrollProgress />
-
-        <LoadingScreen onDone={finishLoading} />
-
-        {phase === 'locked' && <LockScreen onUnlock={unlock} />}
-
-        {phase === 'unlocked' && (
-          <main className="relative z-10">
-            <Hero
-              onEnter={() =>
-                document
-                  .getElementById('story')
-                  ?.scrollIntoView({ behavior: 'smooth' })
-              }
-            />
-            <div id="story">
-              <Counter />
-              <Timeline />
-              <Gallery />
-              <LoveLetter />
-              <MemoryWall />
-              <Reasons />
-              <Surprise />
-            </div>
-            <Footer />
-          </main>
-        )}
-
-        {phase === 'unlocked' && <MusicPlayer />}
-      </div>
-    </ErrorBoundary>
+    <div className="w-full bg-cream text-charcoal font-sans overflow-hidden">
+      <NavBar />
+      <HeroSection />
+      <FavoritePerson />
+      <InteractiveBouquets />
+      <LoveLetter />
+      <PolaroidCollage />
+      <Certificate />
+      <FinaleSection />
+    </div>
   );
 }

@@ -15,8 +15,8 @@ export function Certificate() {
     >
       
       {/* Certificate Container */}
-      <div className="relative bg-white w-[80vw] md:w-[70vw] lg:w-[60vw] max-w-4xl p-2 border-[4px] border-double border-black shadow-[0_20px_50px_rgba(0,0,0,0.15)] z-20">
-        <div className="w-full h-full border-[6px] border-crimson p-10 flex flex-col items-center text-center relative">
+      <div className="relative bg-[#fdfbf7] w-[85vw] md:w-[75vw] lg:w-[65vw] max-w-4xl p-2 border-[4px] border-double border-charcoal drop-shadow-[0_25px_50px_rgba(0,0,0,0.25)] z-20 animate-float transform hover:scale-[1.02] transition-transform duration-500 cursor-default">
+        <div className="w-full h-full border-[6px] border-crimson p-10 flex flex-col items-center text-center relative shadow-[inset_0_0_20px_rgba(0,0,0,0.05)]">
           
           {/* Ribbon Graphic */}
           <div className="absolute -top-6 -left-6 flex items-center z-30">
@@ -29,8 +29,8 @@ export function Certificate() {
           </div>
 
           {/* Tag Graphic */}
-          <div className="absolute -top-4 -right-4 bg-[#ffb5a7] text-charcoal px-3 py-1 shadow-md rotate-[5deg] z-30">
-            <span className="font-cursive text-xl">made with love, just for you</span>
+          <div className="absolute -top-5 -right-5 bg-[#ffb5a7] text-charcoal px-4 py-2 shadow-lg rotate-[8deg] z-30 hover:rotate-[12deg] transition-transform">
+            <span className="font-cursive text-2xl drop-shadow-sm">made with love, just for you</span>
           </div>
 
           {/* Header Text */}
@@ -82,7 +82,7 @@ export function Certificate() {
       {/* Next Button */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-[5%] left-[5%] font-mono text-charcoal hover:text-crimson transition-colors z-30"
+        className="absolute bottom-[5%] left-[5%] font-mono text-charcoal/70 hover:text-crimson transition-colors z-30 flex items-center gap-2 hover:-translate-y-1 duration-300"
       >
         next &gt;&gt;
       </button>

@@ -1,4 +1,5 @@
 import { bouquetsData } from '../../data/data';
+import { motion } from 'framer-motion';
 
 export function InteractiveBouquets() {
   const scrollToNext = () => {
@@ -15,20 +16,56 @@ export function InteractiveBouquets() {
       onClick={scrollToNext}
     >
       {/* Center Card Container */}
-      <div className="relative bg-cream w-[65vw] h-[75vh] shadow-[0_10px_30px_rgba(0,0,0,0.15)] flex flex-col items-center justify-between p-12">
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="relative bg-cream w-[90vw] md:w-[65vw] h-[80vh] md:h-[75vh] shadow-[0_10px_30px_rgba(0,0,0,0.15)] flex flex-col items-center justify-between p-6 md:p-12"
+      >
         
         {/* Header Typography */}
-        <h2 className="font-cursive text-[4rem] text-crimson text-center">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          className="font-cursive text-5xl md:text-[4rem] text-crimson text-center leading-tight mt-4 md:mt-0"
+        >
           {bouquetsData.title}
-        </h2>
+        </motion.h2>
 
         {/* Bouquet Graphics */}
-        <div className="flex-1 w-full flex items-center justify-between px-8">
-          <img src={bouquetsData.bouquetImage} alt="Bouquet 1" className="w-[120px] md:w-[180px] drop-shadow-xl hover:scale-110 transition-transform" />
-          <img src={bouquetsData.bouquetImage} alt="Bouquet 2" className="w-[120px] md:w-[180px] drop-shadow-xl hover:scale-110 transition-transform" />
-          <img src={bouquetsData.bouquetImage} alt="Bouquet 3" className="w-[120px] md:w-[180px] drop-shadow-xl hover:scale-110 transition-transform" />
+        <div className="flex-1 w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-6 md:gap-0 px-2 md:px-16">
+          <motion.img 
+            initial={{ opacity: 0, y: 50, rotate: -15 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            src="/bouquet_sticker.png" 
+            alt="Bouquet" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[-5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+          />
+          <motion.img 
+            initial={{ opacity: 0, y: 50, scale: 0.8 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+            src="/bouquet_sticker.png" 
+            alt="Bouquet" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+          />
+          <motion.img 
+            initial={{ opacity: 0, y: 50, rotate: 15 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+            src="/bouquet_sticker.png" 
+            alt="Bouquet" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[-5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+          />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

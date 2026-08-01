@@ -2,7 +2,7 @@ export const heroData = {
   title: "Happy Girlfriend's Day, my love",
   stickers: [
     { id: 1, type: 'note', text: 'my favorite person', rotation: -10, top: '20%', left: '15%' },
-    { id: 2, type: 'note', text: 'P.S. i love u', rotation: 15, top: '70%', right: '15%' },
+    { id: 2, type: 'note', text: 'I love u', rotation: 15, top: '70%', right: '15%' },
     { id: 3, type: 'star', rotation: 5, top: '15%', right: '25%' },
     { id: 4, type: 'star', rotation: -15, top: '80%', left: '20%' },
   ],
@@ -28,7 +28,7 @@ export const favoritePersonData = {
 
 export const bouquetsData = {
   title: "Pick your little surprise",
-  bouquetImage: "https://cdn-icons-png.flaticon.com/512/2610/2610052.png",
+  bouquetImage: "https://cdn-icons-png.flaticon.com/512/2913/2913520.png",
 };
 
 export const loveLetterData = {
@@ -48,9 +48,34 @@ export const polaroidCollageData = {
     'https://images.pexels.com/photos/22707222/pexels-photo-22707222.jpeg?auto=compress&cs=tinysrgb&w=600',
     'https://images.pexels.com/photos/16251532/pexels-photo-16251532.jpeg?auto=compress&cs=tinysrgb&w=600',
   ],
-  speechBubble: "Damn I like me better when I'm with you",
-  songTitle: "Like Me Better",
-  songArtist: "Lauv"
+  speechBubble: "Enna sona kyun rab ne banaya",
+  songTitle: "Enna Sona",
+  songArtist: "A.R. Rahman, Arijit Singh",
+  audioUrl: "/enna_sona.m4a",
+  lyrics: [
+    { time: 0, text: "♫" },
+    { time: 7.92, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 13.69, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 18.47, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 23.20, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 27.70, text: "Aavan javan te main yaara nu manavan" },
+    { time: 32.92, text: "Aavan javan te main yaara nu manavan" },
+    { time: 37.43, text: "Enna sona, enna sona" },
+    { time: 42.95, text: "Enna sona o…" },
+    { time: 47.20, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 52.72, text: "Enna sona o…" },
+    { time: 54.71, text: "Enna sona o…" },
+    { time: 56.95, text: "Enna sona, enna sona…" },
+    { time: 65.18, text: "Kol hove te sekh lagda ae" },
+    { time: 91.94, text: "Door jaave te dil jalda ae" },
+    { time: 96.73, text: "Kehdi agg naal Rabb ne banaya" },
+    { time: 101.15, text: "Rabb ne banaya, Rabb ne banaya" },
+    { time: 107.21, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 111.44, text: "Enna sona kyun Rabb ne banaya" },
+    { time: 116.69, text: "Aavan javan te main yaara nu manavan" },
+    { time: 121.43, text: "Aavan javan te main yaara nu manavan" },
+    { time: 126.45, text: "Enna sona, enna sona…" },
+  ]
 };
 
 export const certificateData = {

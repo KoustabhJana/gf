@@ -42,7 +42,8 @@ export default {
         'gradient-pan': 'gradient-pan 18s ease infinite',
         float: 'float 6s ease-in-out infinite',
         'spin-slow': 'spin-slow 14s linear infinite',
-        bounce: 'bounce 1s infinite'
+        bounce: 'bounce 1s infinite',
+        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite'
       },
     },
   },

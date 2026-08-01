@@ -1,7 +1,56 @@
 import { polaroidCollageData } from '../../../data/data';
-import { Heart, Play, SkipBack, SkipForward } from 'lucide-react';
+import { Heart, Play, SkipBack, SkipForward, Pause } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 export function PolaroidCollage() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [activeLyric, setActiveLyric] = useState("");
+
+  // Scroll visibility observer
+  useEffect(() => {
+    const section = document.getElementById('polaroid-collage-section');
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsPlaying(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.5 } // Play when 50% of the section is visible
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.unobserve(section);
+    };
+  }, []);
+
+  // Sync lyrics with the global audio element
+  useEffect(() => {
+    let animationFrameId: number;
+    const updateLyrics = () => {
+      const audio = document.getElementById('bg-audio') as HTMLAudioElement;
+      if (audio) {
+        const currentLyric = polaroidCollageData.lyrics.slice().reverse().find(l => audio.currentTime >= l.time);
+        if (currentLyric && currentLyric.text !== activeLyric) {
+          setActiveLyric(currentLyric.text);
+        }
+      }
+      animationFrameId = requestAnimationFrame(updateLyrics);
+    };
+
+    if (isPlaying) {
+      animationFrameId = requestAnimationFrame(updateLyrics);
+    }
+
+    return () => {
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
+  }, [isPlaying, activeLyric]);
+
   const scrollToPrev = () => {
     const prevSection = document.getElementById('love-letter-section');
     if (prevSection) {
@@ -12,78 +61,134 @@ export function PolaroidCollage() {
   return (
     <section 
       id="polaroid-collage-section"
-      className="relative w-[100vw] h-[100vh] bg-[#ff4d6d] overflow-hidden z-20"
+      className="relative w-[100vw] h-[100vh] overflow-hidden z-20 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: 'url(/ps_background.jpg)' }}
     >
+
+
+      {/* Synchronized Lyrics (Center Background) */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div className="max-w-lg md:max-w-xl lg:max-w-2xl px-6">
+          <p className="font-cursive text-black/80 text-4xl md:text-6xl lg:text-7xl text-center leading-[1.3] drop-shadow-sm transition-opacity duration-700 mix-blend-multiply">
+            {activeLyric}
+          </p>
+        </div>
+      </div>
       
       {/* Polaroid 1 (Top left) */}
-      <div className="absolute top-[5%] left-[5%] bg-white p-3 pb-12 shadow-xl rotate-[-10deg] w-[180px] md:w-[220px] z-10 hover:scale-105 transition-transform">
-        <img src={polaroidCollageData.photos[0]} alt="" className="w-full aspect-square object-cover" />
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0, rotate: -30 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+        className="absolute top-[15%] md:top-[8%] left-[2%] md:left-[8%] z-10" 
+      >
+        <div className="animate-float" style={{ animationDelay: '0s' }}>
+          <div className="group bg-[#f4ebd8]/95 backdrop-blur-[2px] p-2 md:p-4 pb-10 md:pb-14 drop-shadow-[0_15px_25px_rgba(90,40,30,0.3)] shadow-[inset_0_0_20px_rgba(139,115,85,0.15)] w-[140px] md:w-[240px] transform rotate-[-8deg] hover:scale-110 hover:rotate-[-2deg] transition-all duration-500 cursor-pointer border border-[#e8dfcf]">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[80px] h-[25px] bg-[#d2ba96]/60 backdrop-blur-sm shadow-sm rotate-[-3deg] z-20 mix-blend-multiply" style={{ clipPath: 'polygon(0 0, 100% 5%, 95% 100%, 5% 95%)' }}></div>
+            <div className="overflow-hidden shadow-[inset_0_0_8px_rgba(0,0,0,0.2)] bg-gray-200">
+              <motion.img 
+                initial={{ filter: 'brightness(2.5) contrast(0.5) sepia(0.5)' }}
+                whileInView={{ filter: 'brightness(1) contrast(1.1) sepia(0.15)' }}
+                transition={{ duration: 3, ease: 'easeOut', delay: 0.5 }}
+                viewport={{ once: true }}
+                src={polaroidCollageData.photos[0]} 
+                alt="" 
+                className="w-full aspect-square object-cover group-hover:sepia-0 transition-transform duration-500" 
+              />
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Polaroid 2 (Center left) */}
-      <div className="absolute top-[40%] left-[10%] bg-white p-3 pb-12 shadow-xl rotate-[8deg] w-[180px] md:w-[220px] z-10 hover:scale-105 transition-transform">
-        <img src={polaroidCollageData.photos[1]} alt="" className="w-full aspect-square object-cover" />
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0, rotate: 30 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+        className="absolute top-[40%] md:top-[42%] left-[2%] md:left-[12%] z-10" 
+      >
+        <div className="animate-float" style={{ animationDelay: '1s' }}>
+          <div className="group bg-[#f4ebd8]/95 backdrop-blur-[2px] p-2 md:p-4 pb-10 md:pb-14 drop-shadow-[0_15px_25px_rgba(90,40,30,0.3)] shadow-[inset_0_0_20px_rgba(139,115,85,0.15)] w-[140px] md:w-[240px] transform rotate-[6deg] hover:scale-110 hover:rotate-[2deg] transition-all duration-500 cursor-pointer border border-[#e8dfcf]">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[90px] h-[28px] bg-[#d2ba96]/60 backdrop-blur-sm shadow-sm rotate-[4deg] z-20 mix-blend-multiply" style={{ clipPath: 'polygon(5% 0, 95% 5%, 100% 100%, 0 95%)' }}></div>
+            <div className="overflow-hidden shadow-[inset_0_0_8px_rgba(0,0,0,0.2)] bg-gray-200">
+              <motion.img 
+                initial={{ filter: 'brightness(2.5) contrast(0.5) sepia(0.5)' }}
+                whileInView={{ filter: 'brightness(1) contrast(1.1) sepia(0.15)' }}
+                transition={{ duration: 3, ease: 'easeOut', delay: 0.9 }}
+                viewport={{ once: true }}
+                src={polaroidCollageData.photos[1]} 
+                alt="" 
+                className="w-full aspect-square object-cover group-hover:sepia-0 transition-transform duration-500" 
+              />
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Polaroid 3 (Top right) */}
-      <div className="absolute top-[10%] right-[10%] bg-white p-3 pb-12 shadow-xl rotate-[12deg] w-[180px] md:w-[220px] z-10 hover:scale-105 transition-transform">
-        <img src={polaroidCollageData.photos[2]} alt="" className="w-full aspect-square object-cover" />
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0, rotate: 30 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        className="absolute top-[15%] md:top-[12%] right-[2%] md:right-[10%] z-10" 
+      >
+        <div className="animate-float" style={{ animationDelay: '0.5s' }}>
+          <div className="group bg-[#f4ebd8]/95 backdrop-blur-[2px] p-2 md:p-4 pb-10 md:pb-14 drop-shadow-[0_15px_25px_rgba(90,40,30,0.3)] shadow-[inset_0_0_20px_rgba(139,115,85,0.15)] w-[140px] md:w-[240px] transform rotate-[10deg] hover:scale-110 hover:rotate-[4deg] transition-all duration-500 cursor-pointer border border-[#e8dfcf]">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[70px] h-[25px] bg-[#d2ba96]/60 backdrop-blur-sm shadow-sm rotate-[-2deg] z-20 mix-blend-multiply" style={{ clipPath: 'polygon(0 5%, 100% 0, 95% 95%, 5% 100%)' }}></div>
+            <div className="overflow-hidden shadow-[inset_0_0_8px_rgba(0,0,0,0.2)] bg-gray-200">
+              <motion.img 
+                initial={{ filter: 'brightness(2.5) contrast(0.5) sepia(0.5)' }}
+                whileInView={{ filter: 'brightness(1) contrast(1.1) sepia(0.15)' }}
+                transition={{ duration: 3, ease: 'easeOut', delay: 0.7 }}
+                viewport={{ once: true }}
+                src={polaroidCollageData.photos[2]} 
+                alt="" 
+                className="w-full aspect-square object-cover group-hover:sepia-0 transition-transform duration-500" 
+              />
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Polaroid 4 (Center right) */}
-      <div className="absolute top-[45%] right-[5%] bg-white p-3 pb-12 shadow-xl rotate-[-5deg] w-[180px] md:w-[220px] z-10 hover:scale-105 transition-transform">
-        <img src={polaroidCollageData.photos[3]} alt="" className="w-full aspect-square object-cover" />
-      </div>
-
-      {/* Text Bubble (Top left) */}
-      <div className="absolute top-[25%] left-[25%] bg-white px-5 py-3 rounded-[30px] rounded-bl-sm shadow-md z-20">
-        <span className="font-sans text-charcoal font-medium">Damn I like me better when I'm with you</span>
-      </div>
-
-      {/* P.S. Tag (Top center) */}
-      <div className="absolute top-[5%] left-[45%] bg-[#e3dac9] px-4 py-1 shadow-sm border-l-2 border-r-2 border-[#d3cabc] rotate-[3deg] z-20">
-        <span className="font-mono text-charcoal">p.s. i love u</span>
-      </div>
-
-      {/* Heart Sticker (Top right) */}
-      <div className="absolute top-[30%] right-[25%] flex flex-col items-center rotate-[-8deg] z-20">
-        <Heart fill="#b90000" color="#b90000" size={40} className="drop-shadow-md" />
-        <span className="font-cursive text-white text-2xl mt-1 drop-shadow-md">You mean the world to me &lt;3</span>
-      </div>
-
-      {/* Spotify Widget 1 (Bottom left) */}
-      <div className="absolute bottom-[10%] left-[10%] bg-[#282828] text-white p-4 rounded-xl flex items-center gap-4 shadow-lg w-[280px] z-20">
-        <img src={polaroidCollageData.photos[4]} className="w-12 h-12 rounded-sm object-cover" alt="Album Art" />
-        <div className="flex-1 overflow-hidden">
-          <p className="font-sans text-sm font-bold truncate">{polaroidCollageData.songTitle}</p>
-          <p className="font-sans text-xs text-gray-400 truncate">{polaroidCollageData.songArtist}</p>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0, rotate: -30 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+        className="absolute top-[45%] md:top-[48%] right-[2%] md:right-[8%] z-10" 
+      >
+        <div className="animate-float" style={{ animationDelay: '1.5s' }}>
+          <div className="relative group bg-[#f4ebd8]/95 backdrop-blur-[2px] p-2 md:p-4 pb-12 md:pb-16 drop-shadow-[0_15px_25px_rgba(90,40,30,0.3)] shadow-[inset_0_0_20px_rgba(139,115,85,0.15)] w-[140px] md:w-[240px] transform rotate-[-6deg] hover:scale-110 hover:rotate-[-2deg] transition-all duration-500 cursor-pointer border border-[#e8dfcf]">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[85px] h-[26px] bg-[#d2ba96]/60 backdrop-blur-sm shadow-sm rotate-[3deg] z-20 mix-blend-multiply" style={{ clipPath: 'polygon(2% 2%, 98% 0, 100% 98%, 0 100%)' }}></div>
+            <div className="overflow-hidden shadow-[inset_0_0_8px_rgba(0,0,0,0.2)] bg-gray-200">
+              <motion.img 
+                initial={{ filter: 'brightness(2.5) contrast(0.5) sepia(0.5)' }}
+                whileInView={{ filter: 'brightness(1) contrast(1.1) sepia(0.15)' }}
+                transition={{ duration: 3, ease: 'easeOut', delay: 1.1 }}
+                viewport={{ once: true }}
+                src={polaroidCollageData.photos[3]} 
+                alt="" 
+                className="w-full aspect-square object-cover group-hover:sepia-0 transition-transform duration-500" 
+              />
+            </div>
+            <span className="absolute bottom-4 left-0 w-full text-center font-cursive text-[#2b2d42]/90 text-xl md:text-2xl mix-blend-multiply opacity-80 rotate-[-2deg]">
+              You mean the world to me &lt;3
+            </span>
+          </div>
         </div>
-        <div className="flex gap-2 text-gray-300">
-           <SkipBack size={16} fill="currentColor" />
-           <Play size={16} fill="currentColor" />
-           <SkipForward size={16} fill="currentColor" />
-        </div>
-      </div>
+      </motion.div>
 
-      {/* Spotify Widget 2 (Center bottom) */}
-      <div className="absolute bottom-[5%] left-[45%] bg-[#121212] p-4 rounded-md shadow-2xl flex flex-col items-center z-20 w-[140px]">
-        <img src={polaroidCollageData.photos[0]} className="w-full aspect-square object-cover mb-3" alt="Album Cover UI" />
-        <div className="w-full h-1 bg-gray-600 rounded-full mb-2"><div className="w-1/3 h-full bg-white rounded-full"></div></div>
-        <div className="w-full flex justify-between text-[10px] text-gray-400 font-sans">
-          <span>1:04</span>
-          <span>3:17</span>
-        </div>
-      </div>
 
-      {/* Chat Bubble (Bottom right) */}
-      <div className="absolute bottom-[15%] right-[10%] bg-[#ff7b93] text-white px-5 py-3 rounded-[20px] rounded-br-sm shadow-md z-20 border border-[#ff4d6d]">
-        <span className="font-sans font-medium">Dumb conversations are my fav with you...</span>
-      </div>
+
 
       {/* Back Button */}
       <button 
         onClick={scrollToPrev}
-        className="absolute bottom-[5%] left-[5%] font-mono text-white hover:text-gray-200 transition-colors z-30"
+        className="absolute bottom-[6%] left-[6%] font-mono text-white/80 hover:text-white transition-colors z-40 flex items-center gap-2 hover:-translate-x-1 duration-300"
       >
         &lt;&lt; back
       </button>

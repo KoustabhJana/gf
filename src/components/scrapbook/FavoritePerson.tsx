@@ -68,13 +68,13 @@ export function FavoritePerson() {
         whileInView={{ opacity: 1, y: 0, rotate: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-        className="relative bg-white p-4 pb-16 md:pb-20 w-[85vw] md:w-[450px] shadow-[0_10px_25px_rgba(0,0,0,0.2)] z-20 flex flex-col items-center"
+        className="relative bg-white p-4 pb-16 md:p-6 md:pb-24 w-[90vw] md:w-[650px] lg:w-[750px] shadow-[0_10px_30px_rgba(0,0,0,0.25)] z-20 flex flex-col items-center"
       >
         
         {/* Top Label Sticker */}
         <div className="absolute -top-[70px] flex items-end gap-2 text-crimson z-30">
-          <span className="font-cursive text-5xl tracking-wide">Favorite person</span>
-          <CornerRightDown size={36} strokeWidth={2} className="mb-2 -ml-2" />
+          <span className="font-cursive text-5xl md:text-6xl tracking-wide">Favorite person</span>
+          <CornerRightDown size={40} strokeWidth={2} className="mb-2 -ml-2" />
         </div>
 
         {/* Top Masking Tape */}
@@ -84,7 +84,7 @@ export function FavoritePerson() {
         <img 
           src={favoritePersonData.photo} 
           alt="Favorite Person"
-          className="w-full aspect-[4/5] object-cover bg-gray-100 border border-gray-200"
+          className="w-full h-auto bg-gray-100 border border-gray-200"
         />
         
         {/* Bottom Left Proper Sticker */}
@@ -93,14 +93,14 @@ export function FavoritePerson() {
           whileInView={{ opacity: 1, scale: 1, rotate: -12 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-          className="absolute -bottom-[40px] md:-bottom-[50px] -left-[30px] md:-left-[60px] z-[35] scale-75 md:scale-100 origin-bottom-left"
+          className="absolute -bottom-[30px] md:-bottom-[40px] -left-[20px] md:-left-[40px] z-[35] scale-75 md:scale-110 origin-bottom-left"
         >
           <Magnetic intensity={0.4}>
             <div className="bg-white p-2 rounded-3xl border-[3px] border-white drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)] flex items-center justify-center transform preserve-3d hover:rotate-[-8deg] hover:scale-110 transition-transform duration-500 cursor-pointer">
               <img 
                 src="/red_bow.jpg" 
                 alt="Red Bow Sticker" 
-                className="w-[90px] h-[90px] object-contain drop-shadow-sm mix-blend-multiply"
+                className="w-[90px] md:w-[120px] h-[90px] md:h-[120px] object-contain drop-shadow-sm mix-blend-multiply"
               />
             </div>
           </Magnetic>
@@ -112,18 +112,18 @@ export function FavoritePerson() {
           whileInView={{ opacity: 1, scale: 1, rotate: -5 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-          className="absolute -bottom-[20px] md:-bottom-[30px] -right-[20px] md:-right-[50px] z-30 scale-75 md:scale-100 origin-bottom-right"
+          className="absolute -bottom-[10px] md:-bottom-[15px] -right-[15px] md:-right-[30px] z-30 scale-75 md:scale-125 origin-bottom-right"
         >
           <Magnetic intensity={0.5}>
             <div className="flex flex-col items-center hover:rotate-[8deg] hover:scale-110 transition-transform duration-500 cursor-pointer">
               {/* Torn Paper Text */}
               <div className="bg-white px-4 py-2 shadow-md border border-gray-100 transform -skew-x-2">
-                <span className="font-mono text-charcoal font-bold text-lg">"You're mine"</span>
+                <span className="font-mono text-charcoal font-bold text-lg md:text-xl">"You're mine"</span>
               </div>
               {/* Heart & Kiss */}
               <div className="relative mt-2">
-                <Heart size={48} stroke="#ff4d6d" strokeWidth={1.5} fill="transparent" className="drop-shadow-sm" />
-                <span className="absolute top-[30%] left-[20%] text-crimson text-3xl rotate-[20deg] drop-shadow-md">💋</span>
+                <Heart size={56} stroke="#ff4d6d" strokeWidth={1.5} fill="transparent" className="drop-shadow-sm" />
+                <span className="absolute top-[30%] left-[20%] text-crimson text-4xl rotate-[20deg] drop-shadow-md">💋</span>
               </div>
             </div>
           </Magnetic>

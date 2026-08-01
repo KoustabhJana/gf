@@ -48,14 +48,14 @@ export function HeroSection() {
           whileInView={{ opacity: 1, x: 0, rotate: -6 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          className="group absolute -left-[5%] md:-left-[6%] top-[15%] md:top-[10%] flex flex-col w-[100px] md:w-[140px] bg-[#fcfbf9] p-2 md:p-3 pb-8 md:pb-10 gap-2 md:gap-3 drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)] z-20 hover:scale-105 hover:rotate-[-2deg] hover:z-40 transition-all duration-500 cursor-pointer border border-[#eaeaea]"
+          className="group absolute -left-[5%] md:-left-[6%] top-[15%] md:top-[10%] flex flex-col w-[150px] md:w-[210px] bg-[#fcfbf9] p-2 md:p-3 pb-8 md:pb-10 gap-2 md:gap-3 drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)] z-20 hover:scale-105 hover:rotate-[-2deg] hover:z-40 transition-all duration-500 cursor-pointer border border-[#eaeaea]"
         >
           {/* Masking Tape */}
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[70px] h-[24px] bg-[#e3dac9]/95 backdrop-blur-sm shadow-sm rotate-[-3deg] z-30" style={{ clipPath: 'polygon(0 5%, 100% 0, 95% 95%, 5% 100%)' }}></div>
           
           {heroData.leftStrip.slice(0, 3).map((src, i) => (
             <div key={i} className="overflow-hidden shadow-[inset_0_0_4px_rgba(0,0,0,0.1)]">
-              <img src={src} className="w-full aspect-square object-cover sepia-[0.25] contrast-[1.1] group-hover:sepia-0 transition-all duration-500 hover:scale-110 cursor-pointer" alt="" />
+              <img src={src} className="w-full h-[130px] md:h-[186px] object-fill sepia-[0.25] contrast-[1.1] group-hover:sepia-0 transition-all duration-500 hover:scale-110 cursor-pointer" alt="" />
             </div>
           ))}
           
@@ -71,14 +71,14 @@ export function HeroSection() {
           whileInView={{ opacity: 1, x: 0, rotate: 7 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="group absolute -right-[5%] md:-right-[6%] top-[8%] md:top-[5%] flex flex-col w-[100px] md:w-[140px] bg-[#fcfbf9] p-2 md:p-3 pb-8 md:pb-10 gap-2 md:gap-3 drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)] z-20 hover:scale-105 hover:rotate-[2deg] hover:z-40 transition-all duration-500 cursor-pointer border border-[#eaeaea]"
+          className="group absolute -right-[5%] md:-right-[6%] top-[8%] md:top-[5%] flex flex-col w-[150px] md:w-[210px] bg-[#fcfbf9] p-2 md:p-3 pb-8 md:pb-10 gap-2 md:gap-3 drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)] z-20 hover:scale-105 hover:rotate-[2deg] hover:z-40 transition-all duration-500 cursor-pointer border border-[#eaeaea]"
         >
           {/* Masking Tape */}
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-[65px] h-[24px] bg-[#e3dac9]/95 backdrop-blur-sm shadow-sm rotate-[4deg] z-30" style={{ clipPath: 'polygon(5% 0, 95% 5%, 100% 100%, 0 95%)' }}></div>
           
           {heroData.rightStrip.slice(0, 3).map((src, i) => (
             <div key={i} className="overflow-hidden shadow-[inset_0_0_4px_rgba(0,0,0,0.1)]">
-              <img src={src} className="w-full aspect-square object-cover sepia-[0.25] contrast-[1.1] group-hover:sepia-0 transition-all duration-500 hover:scale-110 cursor-pointer" alt="" />
+              <img src={src} className="w-full h-[130px] md:h-[186px] object-fill sepia-[0.25] contrast-[1.1] group-hover:sepia-0 transition-all duration-500 hover:scale-110 cursor-pointer" alt="" />
             </div>
           ))}
 

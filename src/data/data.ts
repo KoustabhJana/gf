@@ -7,22 +7,22 @@ export const heroData = {
     { id: 4, type: 'star', rotation: -15, top: '80%', left: '20%' },
   ],
   leftStrip: [
-    'https://images.pexels.com/photos/1024963/pexels-photo-1024963.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/4627327/pexels-photo-4627327.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/16235185/pexels-photo-16235185.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '/hero_left_1.jpg',
+    '/hero_left_2.jpg',
+    '/hero_left_3.jpg',
     'https://images.pexels.com/photos/27167667/pexels-photo-27167667.jpeg?auto=compress&cs=tinysrgb&w=600',
   ],
   rightStrip: [
-    'https://images.pexels.com/photos/18821024/pexels-photo-18821024.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/29564805/pexels-photo-29564805.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/5193629/pexels-photo-5193629.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '/hero_right_1.jpg',
+    '/hero_right_2.jpg',
+    '/hero_right_3.jpg',
     'https://images.pexels.com/photos/16251532/pexels-photo-16251532.jpeg?auto=compress&cs=tinysrgb&w=600',
   ],
 };
 
 export const favoritePersonData = {
   title: "Favorite person",
-  photo: "https://images.pexels.com/photos/27167667/pexels-photo-27167667.jpeg?auto=compress&cs=tinysrgb&w=800",
+  photo: "/favorite_person.jpg",
   hashtag: "#you'remine",
 };
 
@@ -32,21 +32,23 @@ export const bouquetsData = {
 };
 
 export const loveLetterData = {
-  text: `My dearest,\n\nI just wanted to take a moment to remind you how much you mean to me. Since the day I met you, everything has been brighter, warmer, and just... better. You are the reason I smile for no reason.\n\nI love your laugh, your patience, and the way you look at me. I'm so lucky to have you in my life.\n\nHappy Girlfriend's Day.\n\nLove always,`,
+  text: `Happy girlfriends day babu i love you so soo much 😘😘🫂🫂🫂. Tujhe abhi kya hi bolu tu bohot mast hai . Mere ko tu phele nazar mein se pasand aati thi jab tuhje pheli baar dekha tha navratri mein white frog mein mere ko tu tab se bohot pasand hai. Tere ko mein ussi din se pyaar karne lagata tha . Aur aaj hame 2 saal hone ko aarha hai mene kabhi socha nhi tha ki tu meri gf banegi but hamare nashib mein likha tha isaliye hum aaj sath mein hai. Tu bohot aachi hai aur bohot harami bhi 😡😡😡😡.  Meri  pyaari babu love you 😘😘😘😘😘🫂🫂🫂💋🤤🤤🤤🤤. Hum jese ek dusre ko samajh samjh ke aage jaa rahe hai wese hi hum ye 3 saal nikaal lenge long distance relationship hi hai pata hai muskil hai kar lenge hum dono tu tension maat le mein kuch nhi karunga yesa aur mujhe bhi pata hai tu kuch karegi babu💋💋💋. Bass mere sath re tu aur tu muhje kabhi chod ke maat jaa bass , mein tere ko chodh ke re nhi sakta mere ko tu chaiye samjha na gyi toh maar dunga. 😡😡😡😡😡😡 Pata hai na gyi toh kya karunga. Aur guusa hojayegi toh babu ka ek photo bhej dunga 🤭🤭🤭🤭🤭. LOVE YOU SOOO MUCH BABU😘😘😘😘😘😘.
+
+HAPPY GIRLFRIENDS DAY 🫂.
+Love you ♾️`,
   photos: [
-    'https://images.pexels.com/photos/1024973/pexels-photo-1024973.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/7532175/pexels-photo-7532175.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '/love_letter_1.jpg',
+    '/love_letter_2.jpg',
   ],
   vinylImage: 'https://cdn-icons-png.flaticon.com/512/3753/3753114.png'
 };
 
 export const polaroidCollageData = {
   photos: [
-    'https://images.pexels.com/photos/9149406/pexels-photo-9149406.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/16235187/pexels-photo-16235187.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/38348191/pexels-photo-38348191.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/22707222/pexels-photo-22707222.jpeg?auto=compress&cs=tinysrgb&w=600',
-    'https://images.pexels.com/photos/16251532/pexels-photo-16251532.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '/collage_1.jpg',
+    '/collage_2.jpg',
+    '/collage_3.jpg',
+    '/collage_4.jpg',
   ],
   speechBubble: "Enna sona kyun rab ne banaya",
   songTitle: "Enna Sona",

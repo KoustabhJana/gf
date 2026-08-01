@@ -53,7 +53,7 @@ export function Certificate() {
 
           {/* Input Field */}
           <div className="bg-[#fff0f3] border-b-2 border-crimson px-10 py-3 mb-8 rounded-t-md min-w-[300px]">
-             <span className="font-mono text-gray-400">(enter name)</span>
+             <span className="font-mono text-gray-400">Lavishka</span>
           </div>
 
           {/* Body Paragraph */}
@@ -64,14 +64,14 @@ export function Certificate() {
           {/* Footer Elements */}
           <div className="w-full flex justify-between items-end px-4 mt-auto">
             <div className="flex flex-col items-center w-[150px]">
-              <div className="w-full border-b border-black mb-2"></div>
+              <div className="w-full border-b border-black mb-2">01-08-2026</div>
               <span className="font-sans text-xs tracking-widest text-gray-600">DATE</span>
             </div>
             
             <div className="text-4xl -mb-2">🧸</div>
             
             <div className="flex flex-col items-center w-[150px]">
-              <div className="w-full border-b border-black mb-2 font-cursive text-2xl text-crimson pb-1 -mt-6">Your Name</div>
+              <div className="w-full border-b border-black mb-2 font-cursive text-2xl text-crimson pb-1 -mt-6">Lavishka</div>
               <span className="font-sans text-xs tracking-widest text-gray-600">SIGNATURE</span>
             </div>
           </div>

@@ -41,25 +41,18 @@ export function FinaleSection() {
           </div>
 
           {/* Card Front (Revealed on Flip - The Lucky Card) */}
-          <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[#fdfbf7] rounded-[20px] flex items-center justify-center border border-gray-200 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)]">
-            {/* Top Left Details */}
-            <div className="absolute top-4 left-4 flex flex-col items-center text-crimson drop-shadow-sm">
-              <span className="font-serif text-3xl md:text-4xl font-bold leading-none">A</span>
-              <Heart size={20} fill="currentColor" className="mt-1" />
-            </div>
+          <div 
+            className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[20px] flex items-center justify-center border-8 border-white shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] bg-cover bg-center overflow-hidden"
+            style={{ backgroundImage: 'url(/finale_photo.jpg)' }}
+          >
+            {/* Subtle Gradient Overlay for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none"></div>
 
-            {/* Bottom Right Details (Inverted) */}
-            <div className="absolute bottom-4 right-4 flex flex-col items-center text-crimson rotate-180 drop-shadow-sm">
-              <span className="font-serif text-3xl md:text-4xl font-bold leading-none">A</span>
-              <Heart size={20} fill="currentColor" className="mt-1" />
-            </div>
+
 
             {/* Card Overlay Text */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center rotate-[-15deg] w-[220px]">
-              <span className="font-cursive text-charcoal text-4xl text-center leading-tight drop-shadow-sm">you are my lucky card</span>
-              <svg className="w-12 h-12 mt-2 drop-shadow-sm" viewBox="0 0 100 100" fill="none" stroke="#2b2d42" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M50 85C50 85 15 60 15 40C15 25 35 15 50 35C65 15 85 25 85 40C85 60 50 85 50 85Z" />
-              </svg>
+            <div className="absolute top-[25%] md:top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-[260px] md:w-[280px] z-20 gap-3">
+              <span className="font-sans font-black text-white text-3xl md:text-4xl uppercase tracking-widest text-center leading-tight drop-shadow-[0_4px_10px_rgba(0,0,0,0.9)]">Its You Bitch!</span>
             </div>
           </div>
 

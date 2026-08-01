@@ -26,8 +26,8 @@ export default function App() {
       const target = e.target as HTMLElement;
       if (target.tagName.toLowerCase() === 'img') {
         const img = target as HTMLImageElement;
-        // Do not trigger if clicking an image inside the modal itself
-        if (!target.closest('.memory-editor-modal')) {
+        // Do not trigger if clicking an image inside the modal itself or if it has no-editor class
+        if (!target.closest('.memory-editor-modal') && !target.closest('.no-editor')) {
            setGlobalEditingImage(img.src);
         }
       }

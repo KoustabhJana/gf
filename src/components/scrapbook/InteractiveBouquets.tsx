@@ -2,18 +2,17 @@ import { bouquetsData } from '../../data/data';
 import { motion } from 'framer-motion';
 
 export function InteractiveBouquets() {
-  const scrollToNext = () => {
-    const nextSection = document.getElementById('love-letter-section');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (id: string) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
     <section 
       id="interactive-bouquets-section"
-      className="relative w-[100vw] h-[100vh] bg-stripes flex items-center justify-center overflow-hidden z-20 cursor-pointer"
-      onClick={scrollToNext}
+      className="relative w-[100vw] h-[100vh] bg-stripes flex items-center justify-center overflow-hidden z-20"
     >
       {/* Center Card Container */}
       <motion.div 
@@ -40,29 +39,41 @@ export function InteractiveBouquets() {
           <motion.img 
             initial={{ opacity: 0, y: 50, rotate: -15 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            whileHover={{ scale: 1.25, y: -24, rotate: -8 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             src="/bouquet_sticker.png" 
             alt="Bouquet" 
-            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[-5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl transition-shadow duration-300 preserve-3d cursor-pointer select-none no-editor z-10 hover:z-30 relative" 
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={() => scrollToSection('love-letter-section')}
           />
           <motion.img 
             initial={{ opacity: 0, y: 50, scale: 0.8 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            whileHover={{ scale: 1.25, y: -24, rotate: 8 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
             src="/bouquet_sticker.png" 
             alt="Bouquet" 
-            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl transition-shadow duration-300 preserve-3d cursor-pointer select-none no-editor z-10 hover:z-30 relative" 
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={() => scrollToSection('polaroid-collage-section')}
           />
           <motion.img 
             initial={{ opacity: 0, y: 50, rotate: 15 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            whileHover={{ scale: 1.25, y: -24, rotate: -8 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
             src="/bouquet_sticker.png" 
             alt="Bouquet" 
-            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl hover:scale-110 hover:-translate-y-4 hover:rotate-[-5deg] transition-all duration-300 preserve-3d cursor-pointer" 
+            className="w-[90px] sm:w-[110px] md:w-[200px] h-auto drop-shadow-xl transition-shadow duration-300 preserve-3d cursor-pointer select-none no-editor z-10 hover:z-30 relative" 
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={() => scrollToSection('certificate-section')}
           />
         </div>
       </motion.div>
